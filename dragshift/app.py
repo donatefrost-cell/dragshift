@@ -331,7 +331,7 @@ def main(argv: list[str] | None = None) -> int:
         for step in steps:
             print("•", step)
         return 0
-    if "--watch" in flags:
+    if "--watch" in flags or (getattr(sys, "frozen", False) and not argv[1:]):
         from dragshift.supervisor import watch
 
         return watch()

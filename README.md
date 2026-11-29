@@ -35,6 +35,16 @@
 
 ## Установка (Windows)
 
+Скачайте [DragShift-Setup.exe для Windows](https://github.com/donatefrost-cell/dragshift/releases/latest/download/DragShift-Setup.exe),
+откройте файл и нажмите «Установить». Установщик рассчитан на Windows 10
+версии 1809 или новее и Windows 11 (x64). Python и зависимости уже внутри, права
+администратора не нужны.
+Автозапуск включён по умолчанию. После входа в Windows значок DragShift появится
+в области уведомлений рядом с часами. Эту настройку можно изменить в установщике
+или через меню значка. Удалить программу можно через раздел «Установленные приложения» Windows.
+
+### Установка из исходников
+
 Дважды щёлкните **`Установить DragShift.bat`**. Он создаст окружение, поставит зависимости и:
 
 - включит автозапуск при входе в Windows (реестр `HKCU\...\Run`, без консольного окна);
@@ -46,6 +56,19 @@ DragShift работает под сторожем (`dragshift/supervisor.py`): 
 Ошибки пишутся в `%APPDATA%\DragShift\dragshift.log`.
 
 Убрать из автозапуска и удалить ярлыки — `Удалить из автозапуска.bat`.
+
+### Сборка установщика
+
+Нужны Python 3.11+ для Windows x64 и Inno Setup 6.3 или новее. Из папки проекта в PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt PyInstaller==6.22.3
+.\installer\Build.ps1
+```
+
+Готовый файл появится в `dist\DragShift-Setup.exe`. Если Inno Setup находится в другой
+папке, передайте `-InnoSetupCompiler` с путём к `ISCC.exe`.
 
 ## Запуск для разработки
 
@@ -101,3 +124,8 @@ dragshift/
 - DOCX/TXT/MD → PDF рендерится через PyMuPDF Story с системным шрифтом (Arial / DejaVu),
   поэтому кириллица сохраняется. Сложная вёрстка DOCX (колонки, плавающие картинки) упрощается.
 - PDF → DOCX переносит текст, заголовки (по размеру шрифта), жирный/курсив и картинки, но не вёрстку.
+
+## Лицензия
+
+DragShift распространяется по [GNU AGPL‑3.0](LICENSE). Сведения о библиотеках в установщике
+и ссылки на их исходники собраны в [THIRD_PARTY_NOTICES.md](installer/THIRD_PARTY_NOTICES.md).
